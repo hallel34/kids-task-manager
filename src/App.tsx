@@ -1396,28 +1396,6 @@ function AppMain({ familyData, userId, onSignOut }: AppProps = {}) {
               </div>
             </div>
 
-            {/* Live mashov feed in sidebar */}
-            <div className="bg-white/50 p-4 rounded-2xl border border-[#D6CFC4] space-y-3">
-              <div className="flex items-center justify-between border-b border-[#D6CFC4] pb-2">
-                <h4 className="text-xs font-bold text-[#8C8479] uppercase flex items-center gap-1">
-                  <span>🎓</span>
-                  <span>סנכרון מול ביה״ס (משוב)</span>
-                </h4>
-                <span className="text-[9px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded font-mono font-bold">LIVE</span>
-              </div>
-              <p className="text-xs text-[#5D544A] leading-relaxed">
-                מערכת ה-Mashov סורקת שיעורי בית מדי יום. ל{CHILDREN.slice(0, 2).map(c => c.name).join(' ו')} עודכנו שיעורי בית.
-              </p>
-              <div className="text-xs bg-white/70 p-2 rounded border border-[#E3DCD2]">
-                <strong className="text-xs block text-[#D35400]">שיעורי בית ל{activeChild.name}:</strong>
-                <p className="text-[11px] italic mt-0.5">
-                  {getChildAge(activeChild) <= 6
-                    ? 'פטור מגיל גן! יש להכין יצירה 🎨'
-                    : mashovHasHomeworkText[activeChildId] || 'אין שיעורי בית היום 😊'}
-                </p>
-              </div>
-            </div>
-
             <SchoolBriefCard familyCode={familyCode} childName={activeChild.name} />
 
             {/* Points & Rewards Dashboard */}
@@ -1622,18 +1600,6 @@ function AppMain({ familyData, userId, onSignOut }: AppProps = {}) {
               {isParentAuthenticated ? (
                 <div className="space-y-3">
                   <p className="text-xs font-bold text-[#8C8479]">קישורים מהירים למנהלים:</p>
-                  <button
-                    onClick={simulateMashovScrape}
-                    disabled={isMashovScraping}
-                    className="w-full text-right p-3 bg-white rounded-xl hover:bg-slate-50 transition-colors border border-[#D6CFC4] text-xs font-bold text-[#4A4540] flex items-center justify-between"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <span>🔄</span>
-                      <span>סימולציה של סורק משוב</span>
-                    </span>
-                    {isMashovScraping && <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-600" />}
-                  </button>
-
                   <button 
                     onClick={handleLogoutParent}
                     className="w-full py-2 bg-[#D35400] text-white rounded-xl font-bold text-xs hover:bg-[#b84a00] transition-colors"
@@ -2106,16 +2072,6 @@ function AppMain({ familyData, userId, onSignOut }: AppProps = {}) {
                       <p className="text-sm text-[#8C8479]">מעקב התקדמות הילדים בזמן אמת, אישור משימות מרחוק ושליטה בזמן מסך</p>
                     </div>
                     
-                    <div className="flex gap-2">
-                      <button
-                        onClick={simulateMashovScrape}
-                        disabled={isMashovScraping}
-                        className="px-4 py-2.5 bg-[#5D4037] hover:bg-[#432d27] text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5"
-                      >
-                        {isMashovScraping ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <span>🎓</span>}
-                        <span>סנכרן משוב (Mashov API)</span>
-                      </button>
-                    </div>
                   </div>
 
                   {/* PARENT DASHBOARD TABS */}
