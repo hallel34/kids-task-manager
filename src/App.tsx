@@ -42,6 +42,7 @@ import { usePrizeStoreSync } from './hooks/usePrizeStoreSync';
 import { loadFamilyConfigFromCloud } from './cloudStorage';
 import { defaultScreenTimeReward } from './data/tasksData';
 import { FamilySetup } from './components/FamilySetup';
+import SchoolBriefCard from './SchoolBriefCard';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Check, 
@@ -1416,6 +1417,8 @@ function AppMain({ familyData, userId, onSignOut }: AppProps = {}) {
                 </p>
               </div>
             </div>
+
+            <SchoolBriefCard familyCode={familyCode} childName={activeChild.name} />
 
             {/* Points & Rewards Dashboard */}
             <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-4 rounded-2xl border border-indigo-200 space-y-3">
